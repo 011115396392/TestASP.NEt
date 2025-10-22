@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Lab.Models.Category>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="categoryTableBody">
+        @foreach (var item in Model)
+        {
+            <tr id="categoryRow_@item.Id">
+                <td>@item.Name</td>
+                <td>
+                    <button class="btn btn-danger btn-sm delete-category" data-id="@item.Id">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.delete-category').click(function() {
+                if (!confirm('Are you sure you want to delete this category?')) return;
+
+                var categoryId = $(this).data('id');
+                var row = $('#categoryRow_' + categoryId);
+
+                $.ajax({
+                    url: '@Url.Action("DeleteCategory", "Category")',
+                    type: 'POST',
+                    data: { id: categoryId },
+                    success: function (response) {
+                        if (response.success) {
+                            row.fadeOut(500, function () { $(this).remove(); });
+                        } else {
+                            alert(response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Error occurred while deleting category.');
+                    }
+                });
+            });
+        });
+    </script>
+}

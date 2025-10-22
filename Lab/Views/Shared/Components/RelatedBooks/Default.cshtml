@@ -1,0 +1,37 @@
+﻿@model List<Lab.Controllers.DTOS.BookDto>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No related books found.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var book in Model)
+        {
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <img src="@book.PhotoPath" class="card-img-top" alt="Book image" style="height: 200px; object-fit: cover;" />
+                    <div class="card-body">
+                        <h5 class="card-title">@book.Title</h5>
+                        <p class="card-text">
+                            <small>Author: @book.AuthorName</small><br />
+                            <small>Category: @book.CategoryName</small><br />
+                            <small>Year: @book.PublishYear</small>
+                        </p>
+                        <a href="@Url.Action("Details", "Book", new { id = book.Id })" class="btn btn-sm btn-outline-primary">View</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@foreach (var book in Model)
+{
+    <div>
+        <h5>@book.Title</h5>
+        <!-- your book card markup here -->
+        @await Component.InvokeAsync("RelatedBooks", new { bookId = book.Id })
+    </div>
+}

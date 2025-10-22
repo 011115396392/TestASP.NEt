@@ -1,0 +1,44 @@
+﻿@model List<Lab.Models.Book>
+
+<h2>Books</h2>
+<a class="btn btn-primary mb-3" href="@Url.Action("Create")">Add New Book</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Year</th>
+            <th>Photos</th>
+            <th>Category</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.ISBN</td>
+                <td>@book.PublishYear</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(book.PhotoPath))
+                    {
+                        <img src="@book.PhotoPath" alt="Book Photo" style="height: 80px; width: auto;" />
+                    }
+                    else
+                    {
+                        <span>No Image</span>
+                    }
+                </td>
+                <td>@book.Author?.Name</td>
+                <td>@book.Category?.Name</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = book.Id })">Details</a>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = book.Id })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = book.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

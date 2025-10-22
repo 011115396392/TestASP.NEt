@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Library Dashboard";
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-primary shadow-sm h-100">
+            <div class="card-body text-primary d-flex flex-column">
+                <h5 class="card-title"><i class="bi bi-book"></i> Books</h5>
+                <p class="card-text flex-grow-1">Manage your books inventory.</p>
+                <a href="/Book" class="btn btn-primary mt-auto">Go to Books</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-success shadow-sm h-100">
+            <div class="card-body text-success d-flex flex-column">
+                <h5 class="card-title"><i class="bi bi-person"></i> Authors</h5>
+                <p class="card-text flex-grow-1">View and manage authors.</p>
+                <a href="/Author" class="btn btn-success mt-auto">Go to Authors</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-warning shadow-sm h-100">
+            <div class="card-body text-warning d-flex flex-column">
+                <h5 class="card-title"><i class="bi bi-tags"></i> Categories</h5>
+                <p class="card-text flex-grow-1">Organize books by categories.</p>
+                <a href="/Category" class="btn btn-warning mt-auto">Go to Categories</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap Icons CDN for icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />

@@ -1,0 +1,12 @@
+﻿@model Lab.Controllers.DTOS.BookDto
+
+<div class="card m-2" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.AuthorName</h6>
+        <p class="card-text">Category: @Model.CategoryName</p>
+        <p class="card-text">Published: @Model.PublishYear</p>
+        <br />
+        <a href="/Book/Details/@Model.Id" class="btn btn-primary mt-2">Details</a>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+﻿@model Lab.Models.Book
+@{
+    ViewBag.Title = "Add Book";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@if (ViewBag.Errors != null)
+{
+    <ul class="text-danger">
+        @foreach (var error in (List<string>)ViewBag.Errors)
+        {
+            <li>@error</li>
+        }
+    </ul>
+}
+
+@* show model errors *@
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+<form asp-controller="Book" asp-action="Create" method="post" enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ISBN"></label>
+        <input asp-for="ISBN" class="form-control" />
+        <span asp-validation-for="ISBN" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PublishYear"></label>
+        <input asp-for="PublishYear" class="form-control" />
+        <span asp-validation-for="PublishYear" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AuthorId"></label>
+        <select asp-for="AuthorId" class="form-control" asp-items="ViewBag.AuthorList">
+            <option value="">Select Author</option>
+        </select>
+        <span asp-validation-for="AuthorId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CategoryId"></label>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryList">
+            <option value="">Select Category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Photo</label>
+        <input type="file" name="photo" class="form-control" />
+    </div>
+
+    <input type="submit" value="Save" class="btn btn-success" />
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

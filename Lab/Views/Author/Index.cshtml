@@ -1,0 +1,26 @@
+﻿@model List<Lab.Models.Author>
+
+<h2>Authors</h2>
+<a class="btn btn-primary mb-3" href="@Url.Action("Create")">Add New Author</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.Name</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = a.Id })">Details</a>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = a.Id })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = a.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

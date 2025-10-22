@@ -1,0 +1,13 @@
+﻿@model Lab.Models.Category
+
+<h2>@ViewContext.RouteData.Values["action"] Category</h2>
+
+<form asp-action="@ViewContext.RouteData.Values["action"]" method="post">
+    <div class="form-group">
+        <label>Name</label>
+        <input class="form-control" asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>
